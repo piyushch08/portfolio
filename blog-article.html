@@ -78,8 +78,7 @@
   <!-- WebGL Fluid Background -->
   <canvas id="webgl-canvas" class="fixed inset-0 w-full h-full pointer-events-none -z-20"></canvas>
 
-  <!-- Scroll Sequence Background -->
-  <canvas id="scroll-seq-bg" class="hidden md:block fixed inset-0 w-full h-full pointer-events-none -z-10 opacity-80 dark:opacity-60 blur-lg scale-110"></canvas>
+
   <!-- Premium ambient blurred background -->
   <div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-accent/30 rounded-full blur-[120px] pointer-events-none z-0"></div>
   <div class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/20 dark:bg-blue-400/20 rounded-full blur-[120px] pointer-events-none z-0"></div>
@@ -220,54 +219,7 @@
       </div>
     </article>
 
-    <!-- RELATED ARTICLES -->
-    <section class="bg-zinc-50 dark:bg-black/50 py-16">
-      <div class="max-w-6xl mx-auto px-6">
-        <h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white mb-8">More from the blog</h2>
-        <div class="grid md:grid-cols-3 gap-6">
 
-          <article class="reveal card group bg-white dark:bg-black rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
-            <div class="photo-frame w-full h-40">
-              <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=700&q=80" alt="Alpine.js" loading="lazy"/>
-            </div>
-            <div class="p-5">
-              <span class="text-xs text-zinc-400 mb-2 block">Dec 3, 2024 · Dev</span>
-              <a href="blog-article.html">
-                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Alpine.js is the jQuery of the modern era</h3>
-              </a>
-              <a href="blog-article.html" class="text-sm font-medium text-accent nav-link">Read →</a>
-            </div>
-          </article>
-
-          <article class="reveal card group bg-white dark:bg-black rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
-            <div class="photo-frame w-full h-40">
-              <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=700&q=80" alt="Dark mode" loading="lazy"/>
-            </div>
-            <div class="p-5">
-              <span class="text-xs text-zinc-400 mb-2 block">Oct 5, 2024 · Dev</span>
-              <a href="blog-article.html">
-                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Dark mode done right: beyond just inverting colours</h3>
-              </a>
-              <a href="blog-article.html" class="text-sm font-medium text-accent nav-link">Read →</a>
-            </div>
-          </article>
-
-          <article class="reveal card group bg-white dark:bg-black rounded-2xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
-            <div class="photo-frame w-full h-40">
-              <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=80" alt="UX laws" loading="lazy"/>
-            </div>
-            <div class="p-5">
-              <span class="text-xs text-zinc-400 mb-2 block">Nov 18, 2024 · Design</span>
-              <a href="blog-article.html">
-                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">The 7 UX laws every frontend dev should memorise</h3>
-              </a>
-              <a href="blog-article.html" class="text-sm font-medium text-accent nav-link">Read →</a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
 
   </main>
 
@@ -356,13 +308,7 @@
       });
 
       lenis.on('scroll', (e) => {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        let scrollFraction = maxScroll > 0 ? e.scroll / maxScroll : 0;
-        if (scrollFraction < 0) scrollFraction = 0;
-        if (scrollFraction > 1) scrollFraction = 1;
-        
-        const frameIndex = Math.min(89, Math.floor(scrollFraction * 90));
-        if (window.drawScrollFrame) window.drawScrollFrame(frameIndex);
+        // Scroll event listener
       });
 
       function raf(time) {
@@ -380,74 +326,7 @@
       });
     });
 
-    // --- Scroll Sequence Animation ---
-    (function initScrollSequence() {
-      const canvas = document.getElementById('scroll-seq-bg');
-      if (!canvas) return;
-      
-      const ctx = canvas.getContext('2d');
-      const frameCount = 90;
-      const images = [];
-      let imagesLoaded = 0;
 
-      for (let i = 1; i <= frameCount; i++) {
-        const img = new Image();
-        const frameNum = i.toString().padStart(3, '0');
-        img.src = `assets/images/bg-scroll/ezgif-frame-${frameNum}.jpg`;
-        img.onload = () => {
-          imagesLoaded++;
-          if (imagesLoaded === 1) {
-            window.drawScrollFrame(0);
-          }
-        };
-        images.push(img);
-      }
-
-      window.drawScrollFrame = function(index) {
-        if (!images[index] || !images[index].complete) return;
-        
-        // Massive GPU optimization: Cap DPR to 1. Since canvas is blurred, we don't need high res
-        const dpr = Math.min(window.devicePixelRatio || 1, 1);
-        canvas.width = window.innerWidth * dpr;
-        canvas.height = window.innerHeight * dpr;
-        
-        ctx.scale(dpr, dpr);
-        
-        const img = images[index];
-        const canvasRatio = window.innerWidth / window.innerHeight;
-        
-        // Crop the right 20% of the image to keep the focus on the left while zooming out more
-        const cropWidth = img.width * 0.80;
-        const cropHeight = img.height;
-        const imgRatio = cropWidth / cropHeight;
-        
-        let drawWidth = window.innerWidth;
-        let drawHeight = window.innerHeight;
-        let offsetX = 0;
-        let offsetY = 0;
-        
-        if (canvasRatio > imgRatio) {
-          drawHeight = window.innerWidth / imgRatio;
-          offsetY = (window.innerHeight - drawHeight) * 0.1; 
-        } else {
-          drawWidth = window.innerHeight * imgRatio;
-          offsetX = 0; 
-        }
-        
-        ctx.drawImage(img, 0, 0, cropWidth, cropHeight, offsetX, offsetY, drawWidth, drawHeight);
-      };
-
-      window.addEventListener('resize', () => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        let scrollFraction = maxScroll > 0 ? scrollTop / maxScroll : 0;
-        if (scrollFraction > 1) scrollFraction = 1;
-        if (scrollFraction < 0) scrollFraction = 0;
-        if (window.drawScrollFrame) {
-          window.drawScrollFrame(Math.min(89, Math.floor(scrollFraction * 90)));
-        }
-      });
-    })();
   </script>
 
   

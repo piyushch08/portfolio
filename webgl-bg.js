@@ -5,12 +5,29 @@ class WebGLBackground {
         this.canvas = document.querySelector('#webgl-canvas');
         if (!this.canvas) return;
 
+        this.isPageVisible = !document.hidden;
+        this.rafId = null;
+        this.lastRenderTime = 0;
+
         this.init();
         this.createFluidBackground();
         this.addMouseInteraction();
-        this.animate();
+        this.animate(performance.now());
 
-        window.addEventListener('resize', this.onWindowResize.bind(this));
+        window.addEventListener('resize', this.onWindowResize.bind(this), { passive: true });
+        document.addEventListener('visibilitychange', () => {
+            this.isPageVisible = !document.hidden;
+            if (this.isPageVisible) {
+                this.clock.getDelta();
+                this.lastMoveTime = performance.now();
+                if (!this.rafId) {
+                    this.animate(performance.now());
+                }
+            } else if (this.rafId) {
+                cancelAnimationFrame(this.rafId);
+                this.rafId = null;
+            }
+        });
     }
 
     init() {
@@ -363,19 +380,35 @@ class WebGLBackground {
     }
 
     onWindowResize() {
+        if (!this.renderer) return;
         this.camera.aspect = window.innerWidth / window.innerHeight;
         this.camera.updateProjectionMatrix();
-        const scaleDown = window.innerWidth < 768 ? 0.6 : 0.8;
+        const scaleDown = window.innerWidth < 768 ? 0.5 : 0.75;
         this.renderer.setSize(window.innerWidth * scaleDown, window.innerHeight * scaleDown, false);
         if (this.fluidUniforms) {
             this.fluidUniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
         }
+        this.lastMoveTime = performance.now();
     }
 
-    animate() {
-        requestAnimationFrame(this.animate.bind(this));
+    animate(timestamp = 0) {
+        if (!this.isPageVisible) {
+            this.rafId = null;
+            return;
+        }
 
-        const delta = this.clock.getDelta();
+        this.rafId = requestAnimationFrame(this.animate.bind(this));
+
+        const timeSinceMove = (performance.now() - this.lastMoveTime) / 1000.0;
+        const isIdle = timeSinceMove > 1.2;
+
+        // When idle and settled, throttle rendering to ~30 FPS to free up GPU for butter-smooth scrolling
+        if (isIdle && (timestamp - this.lastRenderTime < 33)) {
+            return;
+        }
+        this.lastRenderTime = timestamp;
+
+        const delta = Math.min(this.clock.getDelta(), 0.1);
 
         // Respect prefers-reduced-motion: slow down animation significantly if enabled
         const timeDelta = this.reducedMotion ? delta * 0.02 : delta;
@@ -388,13 +421,12 @@ class WebGLBackground {
         this.mouseVelocity.x += (this.mouse.x - this.prevMouse.x - this.mouseVelocity.x) * 0.12;
         this.mouseVelocity.y += (this.mouse.y - this.prevMouse.y - this.mouseVelocity.y) * 0.12;
         // Dampen velocity over time
-        this.mouseVelocity.multiplyScalar(0.96); // Gentler decay for smoother trailing effect
+        this.mouseVelocity.multiplyScalar(0.96);
 
         this.prevMouse.copy(this.mouse);
 
         if (this.fluidUniforms) {
             // Handle idle fade out
-            const timeSinceMove = (performance.now() - this.lastMoveTime) / 1000.0;
             const targetActive = timeSinceMove > 0.05 ? 0.0 : 1.0;
             
             // Refined exponential easing for incredibly smooth fade in/out transitions

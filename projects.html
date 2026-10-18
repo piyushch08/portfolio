@@ -145,54 +145,8 @@
       transform: translateY(-4px);
     }
 
-    @keyframes wave {
-      0% {
-        transform: translateX(0);
-      }
-
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    @keyframes bg-wave-down {
-      0% {
-        background-position: 0 -1200px;
-      }
-
-      100% {
-        background-position: 0 0;
-      }
-    }
-
-    @keyframes bg-wave-up {
-      0% {
-        background-position: 0 1200px;
-      }
-
-      100% {
-        background-position: 0 0;
-      }
-    }
-
-    @keyframes scroll-down {
-      0% {
-        transform: translateY(-50%);
-      }
-
-      100% {
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes scroll-up {
-      0% {
-        transform: translateY(0);
-      }
-
-      100% {
-        transform: translateY(-50%);
-      }
+    #scroll-seq-bg {
+      contain: strict;
     }
   </style>
 </head>
@@ -230,9 +184,7 @@
         <li><a href="index.html#about"
             class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">About</a>
         </li>
-        <li><a href="blog.html"
-            class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Blog</a>
-        </li>
+
         <li><a href="index.html#contact"
             class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a>
         </li>
@@ -280,7 +232,7 @@
         <li><a href="projects.html" class="block text-accent font-medium">Work</a></li>
         <li><a href="index.html#about" @click="mobileMenu=false"
             class="block text-zinc-700 dark:text-zinc-300">About</a></li>
-        <li><a href="blog.html" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Blog</a></li>
+
         <li><a href="index.html#contact" @click="mobileMenu=false"
             class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
       </ul>
@@ -419,7 +371,7 @@
                   d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
               </svg>
             </a>
-            <a href="https://www.instagram.com/piyu5h.08?igsh=MXJvcnlnb2hwZHliMQ==" target="_blank"
+            <a href="https://www.instagram.com/hey_piyu5h?utm_source=qr&mdxt=MnY5MWJ4Znlod2My" target="_blank"
               rel="noopener noreferrer" aria-label="Instagram"
               class="w-10 h-10 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white transition-colors">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -439,7 +391,7 @@
             <li><a href="index.html#services" class="hover:text-accent transition-colors">Services</a></li>
             <li><a href="projects.html" class="hover:text-accent transition-colors">Work</a></li>
             <li><a href="index.html#about" class="hover:text-accent transition-colors">About</a></li>
-            <li><a href="blog.html" class="hover:text-accent transition-colors">Blog</a></li>
+
           </ul>
         </div>
 
@@ -536,7 +488,8 @@
       }
     }
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const yrEl = document.getElementById('yr') || document.getElementById('year');
+    if (yrEl) yrEl.textContent = new Date().getFullYear();
   </script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -548,14 +501,22 @@
         syncTouch: true
       });
 
+      let scrollTicking = false;
       lenis.on('scroll', (e) => {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        let scrollFraction = maxScroll > 0 ? e.scroll / maxScroll : 0;
-        if (scrollFraction < 0) scrollFraction = 0;
-        if (scrollFraction > 1) scrollFraction = 1;
+        if (window.innerWidth < 768) return;
+        if (!scrollTicking) {
+          requestAnimationFrame(() => {
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            let scrollFraction = maxScroll > 0 ? e.scroll / maxScroll : 0;
+            if (scrollFraction < 0) scrollFraction = 0;
+            if (scrollFraction > 1) scrollFraction = 1;
 
-        const frameIndex = Math.min(89, Math.floor(scrollFraction * 90));
-        if (window.drawScrollFrame) window.drawScrollFrame(frameIndex);
+            const frameIndex = Math.min(89, Math.floor(scrollFraction * 90));
+            if (window.drawScrollFrame) window.drawScrollFrame(frameIndex);
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
       });
 
       function raf(time) {
@@ -582,18 +543,38 @@
       const frameCount = 90;
       const images = [];
       let imagesLoaded = 0;
+      let initialized = false;
 
-      for (let i = 1; i <= frameCount; i++) {
-        const img = new Image();
-        const frameNum = i.toString().padStart(3, '0');
-        img.src = `assets/images/bg-scroll/ezgif-frame-${frameNum}.jpg`;
-        img.onload = () => {
-          imagesLoaded++;
-          if (imagesLoaded === 1) {
-            window.drawScrollFrame(0);
+      function loadImages() {
+        if (initialized) return;
+        initialized = true;
+
+        for (let i = 1; i <= frameCount; i++) {
+          const img = new Image();
+          const frameNum = i.toString().padStart(3, '0');
+          img.src = `assets/images/bg-scroll/ezgif-frame-${frameNum}.jpg`;
+          img.onload = () => {
+            imagesLoaded++;
+            if (imagesLoaded === 1) {
+              window.drawScrollFrame(0);
+            }
+          };
+          images.push(img);
+        }
+      }
+
+      // Only load and initialize image sequence on desktop/tablets where canvas is displayed
+      if (window.innerWidth >= 768) {
+        loadImages();
+      } else {
+        const mql = window.matchMedia('(min-width: 768px)');
+        const handleMql = (e) => {
+          if (e.matches) {
+            loadImages();
+            mql.removeEventListener('change', handleMql);
           }
         };
-        images.push(img);
+        mql.addEventListener('change', handleMql);
       }
 
       let currentFrame = -1;
@@ -601,11 +582,12 @@
       let lastHeight = -1;
 
       window.drawScrollFrame = function (index, forceResize = false) {
+        if (window.innerWidth < 768) return;
         if (!images[index] || !images[index].complete) return;
         if (currentFrame === index && !forceResize) return;
         currentFrame = index;
 
-        // Massive GPU optimization: Cap DPR to 1. Since canvas is blurred, we don't need high res
+        // Cap DPR to 1. Since canvas is blurred, we don't need high res
         const dpr = Math.min(window.devicePixelRatio || 1, 1);
         const targetWidth = window.innerWidth * dpr;
         const targetHeight = window.innerHeight * dpr;
@@ -615,10 +597,9 @@
           canvas.height = targetHeight;
           lastWidth = targetWidth;
           lastHeight = targetHeight;
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.scale(dpr, dpr);
         }
-
-        ctx.setTransform(1, 0, 0, 1, 0, 0); // reset transform
-        ctx.scale(dpr, dpr);
 
         const img = images[index];
         const canvasRatio = window.innerWidth / window.innerHeight;
@@ -645,16 +626,21 @@
         ctx.drawImage(img, 0, 0, cropWidth, cropHeight, offsetX, offsetY, drawWidth, drawHeight);
       };
 
+      let resizeTimer = null;
       window.addEventListener('resize', () => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        let scrollFraction = maxScroll > 0 ? scrollTop / maxScroll : 0;
-        if (scrollFraction > 1) scrollFraction = 1;
-        if (scrollFraction < 0) scrollFraction = 0;
-        if (window.drawScrollFrame) {
-          window.drawScrollFrame(Math.min(89, Math.floor(scrollFraction * 90)), true);
-        }
-      });
+        if (window.innerWidth < 768) return;
+        if (resizeTimer) cancelAnimationFrame(resizeTimer);
+        resizeTimer = requestAnimationFrame(() => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          let scrollFraction = maxScroll > 0 ? scrollTop / maxScroll : 0;
+          if (scrollFraction > 1) scrollFraction = 1;
+          if (scrollFraction < 0) scrollFraction = 0;
+          if (window.drawScrollFrame) {
+            window.drawScrollFrame(Math.min(89, Math.floor(scrollFraction * 90)), true);
+          }
+        });
+      }, { passive: true });
     })();
   </script>
 

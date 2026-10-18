@@ -173,52 +173,7 @@
     /* photo frames */
     .pf {
       overflow: hidden;
-      background: #d4d4d8
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .project-card {
-      transition: transform .4s cubic-bezier(0.25, 1, 0.5, 1), border-color .3s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-    }
-
-    @keyframes wave {
-      0% {
-        transform: translateX(0);
-      }
-
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    @keyframes bg-wave-down {
-      0% {
-        background-position: 0 -1200px;
-      }
-
-      100% {
-        background-position: 0 0;
-      }
-    }
-
-    @keyframes bg-wave-up {
-      0% {
-        background-position: 0 1200px;
-      }
-
-      100% {
-        background-position: 0 0;
-      }
+      background: #d4d4d8;
     }
 
     /* card hover */
@@ -233,31 +188,15 @@
 
     /* skill tag */
     .stag {
-      transition: border-color .18s
+      transition: border-color .18s;
     }
 
     [x-cloak] {
-      display: none !important
+      display: none !important;
     }
 
-    @keyframes scroll-down {
-      0% {
-        transform: translateY(-50%);
-      }
-
-      100% {
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes scroll-up {
-      0% {
-        transform: translateY(0);
-      }
-
-      100% {
-        transform: translateY(-50%);
-      }
+    #scroll-seq-bg {
+      contain: strict;
     }
   </style>
 </head>
@@ -488,7 +427,7 @@
               </svg>
             </div>
             <h3 class="text-accent font-display font-bold text-xl mb-3">UI/UX Design</h3>
-            <p class="text-sm text-black dark:text-white dark:text-white leading-relaxed">From wireframes to polished
+            <p class="text-sm text-black dark:text-white leading-relaxed">From wireframes to polished
               Figma
               prototypes. Intuitive, visually compelling interfaces that convert visitors into users and put usability
               first.</p>
@@ -521,7 +460,7 @@
               </svg>
             </div>
             <h3 class="text-accent font-display font-bold text-xl mb-3">Landing Pages</h3>
-            <p class="text-sm text-black dark:text-white dark:text-white leading-relaxed">High-converting pages for
+            <p class="text-sm text-black dark:text-white leading-relaxed">High-converting pages for
               SaaS, apps and
               personal brands. Designed to communicate value instantly and drive action from the first scroll.</p>
           </article>
@@ -563,7 +502,7 @@
                 <h3 class="text-accent font-display font-bold text-xl mb-1.5">Data Analytics Dashboard
                 </h3>
               </a>
-              <p class="text-sm text-black dark:text-white dark:text-white leading-relaxed mb-4">A comprehensive data
+              <p class="text-sm text-black dark:text-white leading-relaxed mb-4">A comprehensive data
                 analytics
                 dashboard offering deep insights, data visualization, and real-time metrics tracking.</p>
             </div>
@@ -586,7 +525,7 @@
                 <h3 class="text-accent font-display font-bold text-xl mb-1.5">Interactive Portfolio
                 </h3>
               </a>
-              <p class="text-sm text-black dark:text-white dark:text-white leading-relaxed mb-4">A dynamic, responsive,
+              <p class="text-sm text-black dark:text-white leading-relaxed mb-4">A dynamic, responsive,
                 and
                 minimalist interactive portfolio to elegantly showcase digital projects and skills.</p>
             </div>
@@ -609,7 +548,7 @@
                 <h3 class="text-accent font-display font-bold text-xl mb-1.5">To do list (Planner)
                 </h3>
               </a>
-              <p class="text-sm text-black dark:text-white dark:text-white leading-relaxed mb-4">A functional and
+              <p class="text-sm text-black dark:text-white leading-relaxed mb-4">A functional and
                 beautifully
                 designed daily planner and to-do list application for enhanced productivity.</p>
             </div>
@@ -631,7 +570,7 @@
               <a href="https://draw-together-42nz.onrender.com" target="_blank" rel="noopener noreferrer">
                 <h3 class="text-accent font-display font-bold text-xl mb-1.5">Interactive Canvas</h3>
               </a>
-              <p class="text-sm text-black dark:text-white dark:text-white leading-relaxed mb-4">An interactive digital
+              <p class="text-sm text-black dark:text-white leading-relaxed mb-4">An interactive digital
                 canvas
                 application allowing users to draw, edit, and collaborate in real-time.</p>
               <a href="https://draw-together-42nz.onrender.com" target="_blank" rel="noopener noreferrer"
@@ -730,7 +669,7 @@
           <article
             class="hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/20 transition-all duration-400 ease-[cubic-bezier(0.25,1,0.5,1)] reveal d1 card-h group bg-white/40 dark:bg-black/40 backdrop-blur-2xl rounded-3xl p-8 border border-white/40 dark:border-zinc-800/50 hover:border-accent shadow-xl shadow-zinc-200/20 dark:shadow-none">
             <h3 class="text-accent font-display font-bold text-xl mb-3">Education</h3>
-            <p class="text-sm text-black dark:text-white dark:text-white leading-relaxed">Pursuing Computer Science
+            <p class="text-sm text-black dark:text-white leading-relaxed">Pursuing Computer Science
               Engineering &
               a BS in Data Science and Applications (IIT Madras).</p>
           </article>
@@ -739,7 +678,7 @@
           <article
             class="hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/20 transition-all duration-400 ease-[cubic-bezier(0.25,1,0.5,1)] reveal d2 card-h group bg-white/40 dark:bg-black/40 backdrop-blur-2xl rounded-3xl p-8 border border-white/40 dark:border-zinc-800/50 hover:border-accent shadow-xl shadow-zinc-200/20 dark:shadow-none">
             <h3 class="text-accent font-display font-bold text-xl mb-3">Core Skills</h3>
-            <p class="text-sm text-black dark:text-white dark:text-white leading-relaxed">Proficiency in C, C++, and
+            <p class="text-sm text-black dark:text-white leading-relaxed">Proficiency in C, C++, and
               Python,
               problem-solving, algorithmic logic, and modern web development.</p>
           </article>
@@ -748,7 +687,7 @@
           <article
             class="hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/20 transition-all duration-400 ease-[cubic-bezier(0.25,1,0.5,1)] reveal d3 card-h group bg-white/40 dark:bg-black/40 backdrop-blur-2xl rounded-3xl p-8 border border-white/40 dark:border-zinc-800/50 hover:border-accent shadow-xl shadow-zinc-200/20 dark:shadow-none">
             <h3 class="text-accent font-display font-bold text-xl mb-3">Interests</h3>
-            <p class="text-sm text-black dark:text-white dark:text-white leading-relaxed">Data science applications,
+            <p class="text-sm text-black dark:text-white leading-relaxed">Data science applications,
               software
               creation, digital tools, and creative writing/music production.</p>
           </article>
@@ -757,7 +696,7 @@
           <article
             class="hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/20 transition-all duration-400 ease-[cubic-bezier(0.25,1,0.5,1)] reveal d4 card-h group bg-white/40 dark:bg-black/40 backdrop-blur-2xl rounded-3xl p-8 border border-white/40 dark:border-zinc-800/50 hover:border-accent shadow-xl shadow-zinc-200/20 dark:shadow-none">
             <h3 class="text-accent font-display font-bold text-xl mb-3">Mindset</h3>
-            <p class="text-sm text-black dark:text-white dark:text-white leading-relaxed">A continuous learner eager to
+            <p class="text-sm text-black dark:text-white leading-relaxed">A continuous learner eager to
               turn
               abstract ideas into functional, elegant web applications and software.</p>
           </article>
@@ -765,10 +704,6 @@
         </div>
       </div>
     </section>
-
-    </section>
-
-
 
     <!-- ═══ CONTACT ═══ -->
     <section id="contact" class="py-16 md:py-20 lg:py-24 relative z-10">
@@ -823,7 +758,7 @@
                   </span>
                   <span class="text-sm">github.com/piyushch08</span>
                 </a>
-                <a href="https://www.instagram.com/piyu5h.08?igsh=MXJvcnlnb2hwZHliMQ==" rel="noopener noreferrer"
+                <a href="https://www.instagram.com/hey_piyu5h?utm_source=qr&mdxt=MnY5MWJ4Znlod2My" rel="noopener noreferrer"
                   target="_blank"
                   class="group flex items-center gap-3 text-zinc-300 hover:text-white transition-all duration-400">
                   <span
@@ -833,7 +768,7 @@
                         d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.162c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                     </svg>
                   </span>
-                  <span class="text-sm">instagram.com/piyu5h.08</span>
+                  <span class="text-sm">instagram.com/hey_piyu5h</span>
                 </a>
               </div>
             </div>
@@ -919,7 +854,7 @@
                   d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
               </svg>
             </a>
-            <a href="https://www.instagram.com/piyu5h.08?igsh=MXJvcnlnb2hwZHliMQ==" target="_blank"
+            <a href="https://www.instagram.com/hey_piyu5h?utm_source=qr&mdxt=MnY5MWJ4Znlod2My" target="_blank"
               rel="noopener noreferrer" aria-label="Instagram"
               class="hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/20 transition-all duration-400 ease-[cubic-bezier(0.25,1,0.5,1)] w-10 h-10 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 text-black dark:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-black dark:hover:text-white transition-colors">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -1033,9 +968,6 @@
       const name = document.getElementById('entrance-name');
       const body = document.getElementById('body-container');
 
-      const btn = document.getElementById('entrance-btn');
-      const content = document.getElementById('entrance-content');
-
       if (overlay) {
         if (logo) logo.style.willChange = 'transform, opacity';
         if (name) name.style.willChange = 'transform, opacity';
@@ -1070,14 +1002,22 @@
                   syncTouch: true
                 });
 
+                let scrollTicking = false;
                 lenis.on('scroll', (e) => {
-                  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-                  let scrollFraction = maxScroll > 0 ? e.scroll / maxScroll : 0;
-                  if (scrollFraction < 0) scrollFraction = 0;
-                  if (scrollFraction > 1) scrollFraction = 1;
+                  if (window.innerWidth < 768) return;
+                  if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                      let scrollFraction = maxScroll > 0 ? e.scroll / maxScroll : 0;
+                      if (scrollFraction < 0) scrollFraction = 0;
+                      if (scrollFraction > 1) scrollFraction = 1;
 
-                  const frameIndex = Math.min(89, Math.floor(scrollFraction * 90));
-                  if (window.drawScrollFrame) window.drawScrollFrame(frameIndex);
+                      const frameIndex = Math.min(89, Math.floor(scrollFraction * 90));
+                      if (window.drawScrollFrame) window.drawScrollFrame(frameIndex);
+                      scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                  }
                 });
 
                 function raf(time) {
@@ -1110,18 +1050,38 @@
       const frameCount = 90;
       const images = [];
       let imagesLoaded = 0;
+      let initialized = false;
 
-      for (let i = 1; i <= frameCount; i++) {
-        const img = new Image();
-        const frameNum = i.toString().padStart(3, '0');
-        img.src = `assets/images/bg-scroll/ezgif-frame-${frameNum}.jpg`;
-        img.onload = () => {
-          imagesLoaded++;
-          if (imagesLoaded === 1) {
-            window.drawScrollFrame(0);
+      function loadImages() {
+        if (initialized) return;
+        initialized = true;
+
+        for (let i = 1; i <= frameCount; i++) {
+          const img = new Image();
+          const frameNum = i.toString().padStart(3, '0');
+          img.src = `assets/images/bg-scroll/ezgif-frame-${frameNum}.jpg`;
+          img.onload = () => {
+            imagesLoaded++;
+            if (imagesLoaded === 1) {
+              window.drawScrollFrame(0);
+            }
+          };
+          images.push(img);
+        }
+      }
+
+      // Only load and initialize image sequence on desktop/tablets where canvas is displayed
+      if (window.innerWidth >= 768) {
+        loadImages();
+      } else {
+        const mql = window.matchMedia('(min-width: 768px)');
+        const handleMql = (e) => {
+          if (e.matches) {
+            loadImages();
+            mql.removeEventListener('change', handleMql);
           }
         };
-        images.push(img);
+        mql.addEventListener('change', handleMql);
       }
 
       let currentFrame = -1;
@@ -1129,11 +1089,12 @@
       let lastHeight = -1;
 
       window.drawScrollFrame = function (index, forceResize = false) {
+        if (window.innerWidth < 768) return;
         if (!images[index] || !images[index].complete) return;
         if (currentFrame === index && !forceResize) return;
         currentFrame = index;
 
-        // Massive GPU optimization: Cap DPR to 1. Since canvas is blurred, we don't need high res
+        // Cap DPR to 1. Since canvas is blurred, we don't need high res
         const dpr = Math.min(window.devicePixelRatio || 1, 1);
         const targetWidth = window.innerWidth * dpr;
         const targetHeight = window.innerHeight * dpr;
@@ -1143,11 +1104,9 @@
           canvas.height = targetHeight;
           lastWidth = targetWidth;
           lastHeight = targetHeight;
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.scale(dpr, dpr);
         }
-
-        // We must re-scale the context every time we resize the canvas since setting width/height resets the transform
-        ctx.setTransform(1, 0, 0, 1, 0, 0); // reset transform
-        ctx.scale(dpr, dpr);
 
         const img = images[index];
         const canvasRatio = window.innerWidth / window.innerHeight;
@@ -1164,25 +1123,29 @@
 
         if (canvasRatio > imgRatio) {
           drawHeight = window.innerWidth / imgRatio;
-          // Shift the vertical center closer to the top (0.1) to guarantee head/hair is visible
           offsetY = (window.innerHeight - drawHeight) * 0.1;
         } else {
           drawWidth = window.innerHeight * imgRatio;
-          offsetX = 0; // Anchor to the left side
+          offsetX = 0;
         }
 
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         ctx.drawImage(img, 0, 0, cropWidth, cropHeight, offsetX, offsetY, drawWidth, drawHeight);
       };
 
+      let resizeTimer = null;
       window.addEventListener('resize', () => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        let scrollFraction = maxScroll > 0 ? scrollTop / maxScroll : 0;
-        if (scrollFraction > 1) scrollFraction = 1;
-        if (scrollFraction < 0) scrollFraction = 0;
-        window.drawScrollFrame(Math.min(89, Math.floor(scrollFraction * 90)), true);
-      });
+        if (window.innerWidth < 768) return;
+        if (resizeTimer) cancelAnimationFrame(resizeTimer);
+        resizeTimer = requestAnimationFrame(() => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          let scrollFraction = maxScroll > 0 ? scrollTop / maxScroll : 0;
+          if (scrollFraction > 1) scrollFraction = 1;
+          if (scrollFraction < 0) scrollFraction = 0;
+          window.drawScrollFrame(Math.min(89, Math.floor(scrollFraction * 90)), true);
+        });
+      }, { passive: true });
     })();
 
     function handleContactSubmit(event) {
